@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bild-Konverter Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-magic"></i>
+                    Bild-Konverter Pro
+                </h1>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" title="Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="info-btn" id="infoBtn" title="Infos">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon-wrapper">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    </div>
+                    <h2>Bilder hierher ziehen</h2>
+                    <p class="upload-subtitle">oder klicken zum Auswählen</p>
+                    <div class="supported-formats">
+                        <span class="format-tag">PNG</span>
+                        <span class="format-tag">JPG</span>
+                        <span class="format-tag">WebP</span>
+                        <span class="format-tag">GIF</span>
+                        <span class="format-tag">BMP</span>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" multiple>
+                </div>
+
+                <!-- Batch Upload Info -->
+                <div class="batch-info" id="batchInfo">
+                    <i class="fas fa-images"></i>
+                    <span id="batchCount">0 Bilder ausgewählt</span>
+                </div>
+            </section>
+
+            <!-- Preview & Controls Section -->
+            <section class="preview-section" id="previewSection">
+                <!-- Image Preview -->
+                <div class="preview-container">
+                    <div class="preview-tabs">
+                        <button class="tab-btn active" data-tab="original">
+                            <i class="fas fa-image"></i> Original
+                        </button>
+                        <button class="tab-btn" data-tab="converted">
+                            <i class="fas fa-check-circle"></i> Konvertiert
+                        </button>
+                        <button class="tab-btn" data-tab="compare">
+                            <i class="fas fa-columns"></i> Vergleich
+                        </button>
+                    </div>
+
+                    <div class="preview-content">
+                        <div class="preview-image-wrapper" id="previewWrapper">
+                            <img class="preview-image" id="imagePreview" alt="Vorschau">
+                            <div class="image-info-overlay" id="imageInfoOverlay">
+                                <div class="info-item">
+                                    <i class="fas fa-expand"></i>
+                                    <span id="overlayDimensions">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-file"></i>
+                                    <span id="overlaySize">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Controls -->
+                    <div class="preview-controls">
+                        <button class="control-btn" id="zoomIn" title="Vergrößern">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button class="control-btn" id="zoomOut" title="Verkleinern">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <button class="control-btn" id="resetZoom" title="Zoom zurücksetzen">
+                            <i class="fas fa-compress"></i>
+                        </button>
+                        <button class="control-btn" id="fitScreen" title="An Bildschirm anpassen">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Panel -->
+                <div class="controls-panel">
+                    <!-- Presets -->
+                    <div class="control-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-sliders-h"></i> Presets
+                        </h3>
+                        <div class="presets-grid">
+                            <button class="preset-btn active" data-preset="original">
+                                <i class="fas fa-image"></i>
+                                Original
+                            </button>
+                            <button class="preset-btn" data-preset="web">
+                                <i class="fas fa-globe"></i>
+                                Web
+                            </button>
+                            <button class="preset-btn" data-preset="social">
+                                <i class="fas fa-share-alt"></i>
+                                Social Media
+                            </button>
+                            <button class="preset-btn" data-preset="print">
+                                <i class="fas fa-print"></i>
+                                Druck
+                            </button>
+                            <button class="preset-btn" data-preset="thumbnail">
+                                <i class="fas fa-th"></i>
+                                Thumbnail
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Format Selection -->
+                    <div class="control-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-file-export"></i> Format
+                        </h3>
+                        <div class="format-grid">
+                            <button class="format-btn active" data-format="png">
+                                <i class="fas fa-file-image"></i>
+                                PNG
+                                <small>Verlustfrei</small>
+                            </button>
+                            <button class="format-btn" data-format="jpeg">
+                                <i class="fas fa-file-image"></i>
+                                JPG
+                                <small>Kleinere Datei</small>
+                            </button>
+                            <button class="format-btn" data-format="webp">
+                                <i class="fas fa-file-image"></i>
+                                WebP
+                                <small>Modern & Effizient</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quality Slider -->
+                    <div class="control-section">
+                        <div class="slider-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-star"></i> Qualität
+                            </h3>
+                            <span class="slider-value" id="qualityValue">80%</span>
+                        </div>
+                        <input type="range" class="slider" id="qualityRange" min="1" max="100" value="80">
+                        <div class="slider-labels">
+                            <span>Kleinere Datei</span>
+                            <span>Bessere Qualität</span>
+                        </div>
+                    </div>
+
+                    <!-- Size Slider -->
+                    <div class="control-section">
+                        <div class="slider-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-resize-horizontal"></i> Größe
+                            </h3>
+                            <span class="slider-value" id="scaleValue">100%</span>
+                        </div>
+                        <input type="range" class="slider" id="scaleRange" min="10" max="100" value="100">
+                        <div class="size-info">
+                            <span id="originalSize">Original: -</span>
+                            <span id="newSize">Neu: -</span>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="control-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-palette"></i> Filter
+                        </h3>
+                        <div class="filters-grid">
+                            <button class="filter-btn active" data-filter="none">
+                                <i class="fas fa-ban"></i>
+                                Kein Filter
+                            </button>
+                            <button class="filter-btn" data-filter="grayscale">
+                                <i class="fas fa-adjust"></i>
+                                Graustufe
+                            </button>
+                            <button class="filter-btn" data-filter="sepia">
+                                <i class="fas fa-camera-retro"></i>
+                                Sepia
+                            </button>
+                            <button class="filter-btn" data-filter="blur">
+                                <i class="fas fa-water"></i>
+                                Weichzeichnen
+                            </button>
+                            <button class="filter-btn" data-filter="brightness">
+                                <i class="fas fa-sun"></i>
+                                Heller
+                            </button>
+                            <button class="filter-btn" data-filter="contrast">
+                                <i class="fas fa-circle-half-stroke"></i>
+                                Kontrast
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Info -->
+                    <div class="control-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-info-circle"></i> Datei-Informationen
+                        </h3>
+                        <div class="file-info-grid">
+                            <div class="info-card">
+                                <i class="fas fa-file"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Dateiname</span>
+                                    <span class="info-value" id="fileName">-</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Abmessungen</span>
+                                    <span class="info-value" id="dimensions">-</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-weight-hanging"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Dateigröße</span>
+                                    <span class="info-value" id="fileSize">-</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-file-import"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Format</span>
+                                    <span class="info-value" id="fileFormat">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="resetBtn">
+                            <i class="fas fa-redo"></i>
+                            Neues Bild
+                        </button>
+                        <button class="btn btn-primary" id="convertBtn">
+                            <i class="fas fa-download"></i>
+                            Konvertieren & Download
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Erfolg!</span>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Bild wird verarbeitet...</p>
+            </div>
+        </div>
+
+        <!-- Keyboard Shortcuts Modal -->
+        <div class="modal" id="shortcutsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-keyboard"></i> Tastaturkürzel</h2>
+                    <button class="modal-close" id="modalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>O</kbd>
+                        <span>Bild öffnen</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>S</kbd>
+                        <span>Konvertieren & Speichern</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>R</kbd>
+                        <span>Zurücksetzen</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>+</kbd>
+                        <span>Vergrößern</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>-</kbd>
+                        <span>Verkleinern</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>0</kbd>
+                        <span>Zoom zurücksetzen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
